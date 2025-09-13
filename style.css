@@ -1,0 +1,76 @@
+/* Keyframes for animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Custom styles for the calculator */
+body {
+    font-family: 'Inter', sans-serif;
+    /* Adding a vibrant gradient background */
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 0.75rem;
+}
+
+/* Base button style */
+.btn {
+    color: white;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.15s ease-out;
+    -webkit-tap-highlight-color: transparent; /* Disable tap highlight on mobile */
+}
+
+/* Interactive state for all buttons */
+.btn:active {
+    transform: translateY(2px) scale(0.98);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    filter: brightness(0.9);
+}
+
+/* Style for number buttons */
+.btn-number {
+    background-color: #4b5563;
+}
+.btn-number:hover {
+    background-color: #374151;
+}
+
+/* Style for function buttons (AC, M+, etc.) */
+.btn-function {
+    background-color: #6b7280;
+}
+.btn-function:hover {
+    background-color: #4b5563;
+}
+
+/* Style for operator buttons (+, -, etc.) */
+.btn-operator {
+    background: linear-gradient(to bottom, #f97316, #ea580c);
+}
+.btn-operator:hover {
+    filter: brightness(1.1);
+}
+
+/* Special style for the equals button */
+.btn-equals {
+    background: linear-gradient(to bottom, #22c55e, #16a34a);
+}
+.btn-equals:hover {
+    filter: brightness(1.1);
+}
+
+.span-two {
+    grid-column: span 2;
+}
+
+/* Class added via JS to animate the display */
+.display-updated {
+    animation: pulse 0.15s ease-in-out;
+}
